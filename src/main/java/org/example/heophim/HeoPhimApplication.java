@@ -8,5 +8,4 @@ public class HeoPhimApplication {
     public static void main(String[] args) {
         SpringApplication.run(HeoPhimApplication.class, args);
     }
-
 }
