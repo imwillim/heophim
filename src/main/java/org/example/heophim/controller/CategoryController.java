@@ -1,8 +1,6 @@
 package org.example.heophim.controller;
 
 import org.example.heophim.dto.CreateCategoryRequestDto;
-import org.example.heophim.dto.GetCategoriesResponseDto;
-import org.example.heophim.entity.Category;
 import org.example.heophim.service.CategoryService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;

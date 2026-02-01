@@ -6,6 +6,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
+
 @Repository
 public interface FilmRepository extends JpaRepository<Film, Long> {
     Page<Film> findByIsDeletedFalseAndTitleAndCategory_Slug(
@@ -20,4 +22,6 @@ public interface FilmRepository extends JpaRepository<Film, Long> {
     );
 
     Page<Film> findByIsDeletedFalse(Pageable pageable);
+
+    Film findByTitleAndIsDeletedFalse(String filmTitle);
 }

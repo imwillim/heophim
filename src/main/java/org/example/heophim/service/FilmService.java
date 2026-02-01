@@ -8,4 +8,6 @@ public interface FilmService {
     void upload(CreateFilmRequestDto request);
 
     Page<Film> search(String title, String categorySlug, int page, int size);
+
+    
 }
