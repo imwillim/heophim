@@ -21,6 +21,10 @@ public interface FilmRepository extends JpaRepository<Film, Long> {
         Pageable pageable
     );
 
+    Page<Film> findByIsDeletedFalseAndTitleContaining(String title, Pageable pageable);
+
+    Page<Film> findByIsDeletedFalseAndTitle(String title, Pageable pageable);
+
     Page<Film> findByIsDeletedFalse(Pageable pageable);
 
     Film findByTitleAndIsDeletedFalse(String filmTitle);

@@ -72,8 +72,10 @@ public class FilmServiceImpl implements FilmService {
         Pageable pageable = PageRequest.of(page, size);
 
         String normalizedTitle = normalize(title);
-
-        System.out.println(categorySlug);
+        if (normalizedTitle != null && categorySlug == null) {
+//            return filmRepository.findByIsDeletedFalseAndTitle(normalizedTitle, pageable);
+            return filmRepository.findByIsDeletedFalseAndTitleContaining(normalizedTitle, pageable);
+        }
 
         if (normalizedTitle != null && categorySlug != null) {
             return filmRepository.findByIsDeletedFalseAndTitleAndCategory_Slug(normalizedTitle, categorySlug, pageable);

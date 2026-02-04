@@ -37,7 +37,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(EntityExistsException.class)
     @ResponseStatus(HttpStatus.CONFLICT)
-    public Map<String, String> handleUsernameExists(EntityExistsException ex) {
+    public Map<String, String> handleEntityExists(EntityExistsException ex) {
         return Map.of("message", ex.getMessage());
     }
 
@@ -47,5 +47,6 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(UploadFilmException.class)
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
-    public Map<String, String> handleUploadFilm(UploadFilmException ex) { return Map.of("message", ex.getMessage()); }
+    public Map<String, String> handleUploadFilm(UploadFilmException ex) {
+        return Map.of("message", ex.getMessage()); }
 }

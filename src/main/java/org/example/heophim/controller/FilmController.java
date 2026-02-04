@@ -31,6 +31,7 @@ public class FilmController {
         return ResponseEntity.status(HttpStatus.CREATED).body(Map.of("message", "Created"));
     }
 
+    //TODO: Bo pagination
     @GetMapping
     public ResponseEntity<?> filterFilms(
         @RequestParam(required = false) String title, @RequestParam(required = false) String categorySlug,

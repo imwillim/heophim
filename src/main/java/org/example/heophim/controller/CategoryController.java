@@ -32,7 +32,8 @@ public class CategoryController {
     @GetMapping("categories")
     public ResponseEntity<?> getAllCategories() {
         Map<String, Object> response = Map.of(
-            "message", "Success", "data", categoryService.getAll()
+            "message", "Success",
+            "data", categoryService.getAll()
         );
 
         return ResponseEntity.status(HttpStatus.OK).body(response);

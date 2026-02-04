@@ -39,6 +39,7 @@ public class UserServiceImpl implements UserService, UserDetailsService {
 
             userRepository.save(user);
         } catch (DataIntegrityViolationException ex) {
+            // Race condition
             throw new EntityExistsException("Username already exists");
         }
     }

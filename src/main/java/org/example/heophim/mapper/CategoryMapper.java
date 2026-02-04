@@ -6,7 +6,6 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class CategoryMapper {
-
     public GetCategoriesResponseDto toDto(Category entity) {
         if (entity == null) {
             return null;
@@ -21,4 +20,5 @@ public class CategoryMapper {
         return dto;
     }
 }
+
 
